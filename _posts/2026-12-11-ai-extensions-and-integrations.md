@@ -1,7 +1,6 @@
 ---
 layout: post
 title: "Developing Extensions and Integrations with AI: How to Get It Right"
-draft: true
 categories:
   - modeling
 tags:

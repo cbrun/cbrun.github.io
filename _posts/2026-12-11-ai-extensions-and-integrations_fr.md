@@ -1,7 +1,6 @@
 ---
 layout: post
 title: "Développer des extensions et des intégrations avec l’IA : comment s’y prendre ?"
-draft: true
 categories:
   - modeling
 tags:
