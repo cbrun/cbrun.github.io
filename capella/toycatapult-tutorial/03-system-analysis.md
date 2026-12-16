@@ -1,4 +1,5 @@
 ---
+permalink: /capella/toycatapult-tutorial/03-system-analysis.html
 layout: page
 lang: en
 title: "03. System Analysis"

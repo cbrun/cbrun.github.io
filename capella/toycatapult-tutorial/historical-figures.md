@@ -1,4 +1,5 @@
 ---
+permalink: /capella/toycatapult-tutorial/historical-figures.html
 layout: page
 lang: en
 title: "ToyCatapult: archived figures by chapter"

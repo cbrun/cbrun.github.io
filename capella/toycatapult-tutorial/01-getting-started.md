@@ -1,4 +1,5 @@
 ---
+permalink: /capella/toycatapult-tutorial/01-getting-started.html
 layout: page
 lang: en
 title: "01. Getting started with Capella 6.0"

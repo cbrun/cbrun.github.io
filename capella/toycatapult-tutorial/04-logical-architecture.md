@@ -1,4 +1,5 @@
 ---
+permalink: /capella/toycatapult-tutorial/04-logical-architecture.html
 layout: page
 lang: en
 title: "04. Logical architecture: inside the system"

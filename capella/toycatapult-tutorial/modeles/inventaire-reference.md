@@ -1,4 +1,5 @@
 ---
+permalink: /capella/toycatapult-tutorial/modeles/inventaire-reference.html
 layout: page
 lang: en
 title: "Original ToyCatapult project inventory"

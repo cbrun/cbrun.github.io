@@ -1,4 +1,5 @@
 ---
+permalink: /capella/toycatapult-tutorial/07-class-diagrams.html
 layout: page
 lang: en
 title: "07. Class diagrams: three uses in design"

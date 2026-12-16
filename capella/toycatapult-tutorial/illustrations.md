@@ -1,4 +1,5 @@
 ---
+permalink: /capella/toycatapult-tutorial/illustrations.html
 layout: page
 lang: en
 title: "ToyCatapult illustrations"

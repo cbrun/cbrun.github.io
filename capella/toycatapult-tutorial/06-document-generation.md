@@ -1,4 +1,5 @@
 ---
+permalink: /capella/toycatapult-tutorial/06-document-generation.html
 layout: page
 lang: en
 title: "06. Generating and sharing project outputs"

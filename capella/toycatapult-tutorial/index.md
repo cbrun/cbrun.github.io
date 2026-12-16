@@ -1,4 +1,5 @@
 ---
+permalink: /capella/toycatapult-tutorial/
 layout: page
 lang: en
 title: "Capella 6.0 tutorial: ToyCatapult"

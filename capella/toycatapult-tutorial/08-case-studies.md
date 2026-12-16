@@ -1,4 +1,5 @@
 ---
+permalink: /capella/toycatapult-tutorial/08-case-studies.html
 layout: page
 lang: en
 title: "08. Case studies: exploring other models"

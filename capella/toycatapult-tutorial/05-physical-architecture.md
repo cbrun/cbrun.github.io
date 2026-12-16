@@ -1,4 +1,5 @@
 ---
+permalink: /capella/toycatapult-tutorial/05-physical-architecture.html
 layout: page
 lang: en
 title: "05. Physical architecture: reading a complete example"

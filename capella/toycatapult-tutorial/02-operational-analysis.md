@@ -1,4 +1,5 @@
 ---
+permalink: /capella/toycatapult-tutorial/02-operational-analysis.html
 layout: page
 lang: en
 title: "02. Operational Analysis"
