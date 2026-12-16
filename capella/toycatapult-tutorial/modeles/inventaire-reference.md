@@ -1,15 +1,15 @@
 ---
 layout: page
-lang: fr
-title: "Données de contrôle du ToyCatapult original"
+lang: en
+title: "Original ToyCatapult project inventory"
 share: false
 ---
 
-[Retour au tutoriel](../) · [ZIP original](https://web.archive.org/web/20250829154459id_/https://gettingdesignright.com/GDR-Educate/Capella_Tutorial_v6_0/Downloads/ToyCatapultExport.zip)
+[Tutorial contents](../) · [Original ZIP](https://web.archive.org/web/20250829154459id_/https://gettingdesignright.com/GDR-Educate/Capella_Tutorial_v6_0/Downloads/ToyCatapultExport.zip)
 
-Inventaire extrait du ZIP des auteurs, et non du rejeu. Il décrit l’état final et non la liste des opérations à effectuer. Les noms et les liens ne garantissent pas la disposition des diagrammes. Une extrémité non résolue est indiquée par « — ».
+Inventory extracted from the original project archive by Uğur Arıkan and Peter Jackson. This is the final model, not the replay or a construction sequence. Names and links do not specify diagram layout. An unresolved endpoint is shown as ‘—’.
 
-## Représentations (30)
+## Representations (30)
 
 - [LCBD] Logical System Breakdown
 - [LAB] Logical Architecture View of Child Plays Scenario
@@ -44,7 +44,7 @@ Inventaire extrait du ZIP des auteurs, et non du rejeu. Il décrit l’état fin
 
 ## OA
 
-### Fonctions et activités
+### Functions and activities
 
 - Root Operational Activity
 - Retrieve toy from storage
@@ -52,9 +52,9 @@ Inventaire extrait du ZIP des auteurs, et non du rejeu. Il décrit l’état fin
 - Return toy to storage
 - Demonstrate novel use of toy
 
-### Échanges
+### Exchanges
 
-| Échange | Source | Cible |
+| Exchange | Source | Target |
 | --- | --- | --- |
 | Toy moved to play area | Retrieve toy from storage | Play with toy |
 | Toy abandoned in play area | Play with toy | Return toy to storage |
@@ -63,7 +63,7 @@ Inventaire extrait du ZIP des auteurs, et non du rejeu. Il décrit l’état fin
 
 ## SA
 
-### Fonctions et activités
+### Functions and activities
 
 - Root System Function
 - Retrieve toy from storage
@@ -95,9 +95,9 @@ Inventaire extrait du ZIP des auteurs, et non du rejeu. Il décrit l’état fin
 - Transfer energy to projectile
 - Launch projectile
 
-### Échanges
+### Exchanges
 
-| Échange | Source | Cible |
+| Exchange | Source | Target |
 | --- | --- | --- |
 | Stored energy level | Store energy | Detect energy limit |
 | Energy limit reached | Detect energy limit | Arm system |
@@ -125,7 +125,7 @@ Inventaire extrait du ZIP des auteurs, et non du rejeu. Il décrit l’état fin
 
 ## LA
 
-### Fonctions et activités
+### Functions and activities
 
 - Root Logical Function
 - Retrieve toy from storage
@@ -160,9 +160,9 @@ Inventaire extrait du ZIP des auteurs, et non du rejeu. Il décrit l’état fin
 - Abandon toy prematurely
 - Release energy
 
-### Échanges
+### Exchanges
 
-| Échange | Source | Cible |
+| Exchange | Source | Target |
 | --- | --- | --- |
 | Energy limit reached | Detect energy limit | Arm system |
 | Energy transfer complete | Transfer energy to projectile | Launch projectile |
@@ -193,10 +193,10 @@ Inventaire extrait du ZIP des auteurs, et non du rejeu. Il décrit l’état fin
 
 ## PA
 
-### Fonctions et activités
+### Functions and activities
 
 - Root Physical Function
 
-### Échanges
+### Exchanges
 
-Aucun dans le modèle de référence.
+None in the reference model.
