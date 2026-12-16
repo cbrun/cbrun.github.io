@@ -11,25 +11,28 @@ on:
   push:
     branches: ["master"]
 
+  pull_request:
+    branches: ["master"]
+
   # Allows you to run this workflow manually from the Actions tab
   workflow_dispatch:
 
-# Sets permissions of the GITHUB_TOKEN to allow deployment to GitHub Pages
 permissions:
   contents: read
-  pages: write
-  id-token: write
 
 # Allow only one concurrent deployment, skipping runs queued between the run in-progress and latest queued.
 # However, do NOT cancel in-progress runs as we want to allow these production deployments to complete.
 concurrency:
-  group: "pages"
+  group: ${{ github.event_name == 'pull_request' && format('pages-pr-{0}', github.event.pull_request.number) || 'pages' }}
   cancel-in-progress: false
 
 jobs:
   # Build job
   build:
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: read
     steps:
       - name: Checkout (full history for last-modified)
         uses: actions/checkout@v4
@@ -49,6 +52,7 @@ jobs:
           bundler-cache: true # runs 'bundle install' and caches installed gems automatically
           cache-version: 0 # Increment this number if you need to re-download cached gems
       - name: Setup Pages
+        if: github.event_name != 'pull_request'
         id: pages
         uses: actions/configure-pages@v4
       - name: Build with Jekyll
@@ -56,12 +60,52 @@ jobs:
         run: bundle exec jekyll build --baseurl "${{ steps.pages.outputs.base_path }}"
         env:
           JEKYLL_ENV: production
+      - name: Validate and build the Cooklang recipes
+        env:
+          PAGES_BASE_PATH: ${{ steps.pages.outputs.base_path }}
+        run: |
+          set -euo pipefail
+
+          cook_dir="$(mktemp -d)"
+          trap 'rm -rf "$cook_dir"' EXIT
+          archive="cook-0.43.0-linux-x86_64-musl.tar.gz"
+          curl --fail --silent --show-error --location --retry 3 \
+            "https://github.com/cooklang/cookcli/releases/download/v0.43.0/$archive" \
+            --output "$cook_dir/$archive"
+          echo "3212cb61f96a334398c401814607586f9aa34d0528cfc5eb9dd73f65a757ab03  $cook_dir/$archive" | sha256sum --check
+          tar -xzf "$cook_dir/$archive" -C "$cook_dir" cook
+
+          (
+            cd recipes
+            "$cook_dir/cook" doctor validate --strict
+            shopt -s nullglob
+            recipes=(*.cook)
+            test "${#recipes[@]}" -gt 0
+            for recipe in "${recipes[@]}"; do
+              test -s "${recipe%.cook}.webp"
+            done
+          )
+          "$cook_dir/cook" build web --base-path recipes \
+            --base-url "${PAGES_BASE_PATH%/}/recipes/" --lang fr-FR _site/recipes
+          test -s _site/recipes/index.html
+          for recipe in recipes/*.cook; do
+            name="${recipe##*/}"
+            slug="${name%.cook}"
+            test -s "_site/recipes/recipe/$slug.html"
+            cmp "$recipe" "_site/recipes/recipe/$slug.cook"
+            cmp "recipes/$slug.webp" "_site/recipes/api/static/$slug.webp"
+          done
       - name: Upload artifact
+        if: github.event_name != 'pull_request'
         # Automatically uploads an artifact from the './_site' directory by default
         uses: actions/upload-pages-artifact@v3
 
   # Deployment job
   deploy:
+    if: github.event_name != 'pull_request'
+    permissions:
+      pages: write
+      id-token: write
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}

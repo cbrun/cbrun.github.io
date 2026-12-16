@@ -102,6 +102,7 @@ exclude:
   - AGENTS_HISTORY.md
   - REFONTE.md
   - TESTING.md
+  - recipes # Built separately with CookCLI into /recipes/.
   - audit
   - private
   - plan-maillage-externe-cedric-brun-io.md
