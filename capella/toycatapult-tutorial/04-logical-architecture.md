@@ -1,145 +1,206 @@
 ---
-permalink: /capella/toycatapult-tutorial/04-logical-architecture.html
-layout: page
-lang: en
-title: "04. Logical architecture: inside the system"
+layout: "page"
+lang: "en"
+title: "Logical Architecture"
+permalink: "/capella/toycatapult-tutorial/04-logical-architecture.html"
+author: "toycatapult"
 share: false
 ---
 
-Original tutorial by **Uğur Arıkan and Peter Jackson**, Singapore University of Technology and Design (Capella 6.0). Adaptation by Cédric Brun.
+[Original archived page](https://web.archive.org/web/20250826113652/https://gettingdesignright.com/GDR-Educate/Capella_Tutorial_v6_0/LogicalArchitecture.html) · [Tutorial contents](/capella/toycatapult-tutorial/)
 
-[Tutorial contents](./)
+Original tutorial by **Uğur Arıkan and Peter Jackson**, Singapore University of Technology and Design (Capella 6.0). Reproduced from the Internet Archive with permission from Peter Jackson.
 
-![Diagram from the Capella walkthrough](images/41-la-lcbd-quatre-composants.jpg)
+Last updated on 28 May 2023.
 
-*Screenshot from Cédric Brun’s walkthrough on a later version of Capella.*
+In the **Logical Architecture** stage we focus on the system, its components and functions. The explanation in the **Workflow** window is as follows:
 
-[See the authors’ Capella 6.0 screenshot](https://web.archive.org/web/20250826113652im_/https://gettingdesignright.com/GDR-Educate/Capella_Tutorial_v6_0/ImgLogicalArchitecture/6.PNG)
+- See the system as a white box: define how the system will work so as to fulfill expectations
+- Perform a first trade-off analysis
 
-![State machine from the walkthrough](images/52-la-msm-verifie.jpg)
+Recall that our system, Toy Catapult, is considered as a black box in the previous stage; and now, we are ready to define its subsystems. Then, we will map the functions to these subsystems. Finally, we will refine the system functions, as required, considering the functional interchanges among the system components.
 
-[Archived original chapter](https://web.archive.org/web/20250826113652/https://gettingdesignright.com/GDR-Educate/Capella_Tutorial_v6_0/LogicalArchitecture.html) · [Illustrations](illustrations.html) · [Previous chapter](03-system-analysis.html)
+[1. Defining Subsystems](#Refinement) [2. Transitions from System Analysis Phase](#Transition) [3. Logical Components](#Component) [4. Scenario Analysis Using Architecture Views](#Scenario) [5. Functional Chains](#Chain) [6. System States](#State) [7. Exchange Scenarios](#Exchange) [8. Logical Architecture](#Architecture) <span id="Refinement"></span>
 
-During System Analysis (SA), you look at the system from the outside. In Logical Architecture (LA), assign responsibilities to components and check that their exchanges support both scenarios. At this stage, the model leaves the hardware and technology choices open.
+## 1. Defining Subsystems
 
-## Assign responsibilities
+We carry out our behavioral analysis at this phase and define the subsystems. A **subsystem** (or a component) is a collection of elements of a system that has an identifiable function of its own. Defining components and their interfaces also helps in splitting the design tasks into subtasks to be assigned to different development teams.
 
-You could group tightly coupled elements, start from major functions, or divide work along team boundaries. Here, use the system functions `Arm`, `Load`, `Fire` and `Launch` to identify four components:
+It is out of the scope of this tutorial to detail an approach for identifying the subsystems of a system. There are, in fact, at least three separate approaches one could use:
 
-| Component | Responsibility |
-|---|---|
-| `Energy Storage` | Store energy and release it when needed. |
-| `Projectile Containment` | Keep the projectile in place until launch. |
-| `Lock and Release` | Handle arming and release commands. |
-| `Launch` | Transfer energy to the projectile and launch it. |
+1.  If one has a list of components typically used in similar designs, one can group these components according to the degree of interaction among them: (a) highly interconnected components belong within the same subsystem and (b) subsystems should have minimal and well-defined interactions with each other.
+2.  Alternatively, one can start with high level functional requirements and organize the subsystems around major functionalities of the system.
+3.  Yet another approach is to divide up the system according to the skillsets of existing teams (mechanical, electrical, computing, etc.).
 
-## Transition the SA elements
+Recall from the **System Analysis** phase for our toy catapult project, we used an affinity technique and identified four high-level system functions: **Arm**, **Load**, **Fire**, and **Launch**. Let's organize subsystems around these major functionalities.
 
-1. In the Activity Explorer’s **Logical Architecture** tab, run **Perform an automated transition of System Actors**, click **Apply**, and confirm. Look for `Child`, `Parent`, `Projectile` and `Toy Train` under **ToyCatapult.aird → ToyCatapult → Logical Architecture → Structure**. Transitions can also bring across existing functions, exchanges and allocations. For example, select `Escape catapult` under **Logical Functions → Root Logical Function**. In the **Semantic Browser**, check that it is allocated to `Pet gerbil` and realizes the corresponding system function.
-2. In LA, look for `Detect energy limit` under `Arm` and `Transfer energy to projectile` under `Launch`. If either is missing, find its counterpart under **System Analysis → System Functions → Root System Function** and run **Transitions → Functional Transition → Apply**. Verify the result in LA before moving on; do not make a duplicate by hand.
-3. Run **Perform an automated transition of System Analysis Capabilities** and inspect **Logical Architecture → Capabilities**. The logical capabilities will contain your scenarios.
+| Energy Storage                            | Projectile Containment                            | Lock and Release                                            | Launch                                                                            |
+|-------------------------------------------|---------------------------------------------------|-------------------------------------------------------------|-----------------------------------------------------------------------------------|
+| The system shall store and release energy | The system shall hold the projectile until launch | The system shall detect commands to lock and release energy | The system shall convert energy to translational energy and propel the projectile |
 
-## Build the component structure and the Child Plays swimlanes
+Next, we revisit our scenarios. Recall that we have two operational scenarios: **Child Plays** and **Parent Teaches**, with corresponding functional chains **Single Shot** and **Train Shot**. In this phase, we will refine these scenarios considering the subsystems and the interactions among them. Furthermore, we will define the states or modes of the system, and define which functions are available in which modes.
 
-1. In the LA Workflow, create an **[LCBD] Logical Component Breakdown**. Hide any automatically added actors from the diagram without deleting them from the model. Use **Logical Component** to create the four components as children of `Logical System`, and save.
-2. Create a **Logical Architecture Blank** and name the view `[LAB] Logical Architecture View of Child Plays Scenario`. The Workflow wording can be confusing: use a LAB, not the LCBD from the previous step. With **Actors** and **Components**, show `Child`, `Projectile`, `Logical System` and its four components. Make the blocks wide enough to read the functions and their ports.
-3. Use **Manage Functional Allocation** to allocate the following functions. With **Allocated Functions**, show functions already allocated to actors without creating them again.
+<span id="Transition"></span>
 
-| Block | Functions to show or allocate |
-|---|---|
-| `Energy Storage` | `Store energy` |
-| `Lock and Release` | `Detect energy limit`, `Arm system`, `Detect release command from child` |
-| `Projectile Containment` | `Hold projectile`, `Limit size of projectiles accepted` (hide the latter in the Child Plays view) |
-| `Launch` | `Transfer energy to projectile`, `Launch projectile` |
-| `Child` | `Apply energy to toy`, `Stop applying energy to toy`, `Load projectile`, `Issue release command` |
-| `Projectile` | All available functions for this actor |
+## 2. Transitions from System Analysis
 
-4. Add a **Split** in `Energy Storage` (named `Split 20` in the reference model). Move the source port of the existing `Stored energy level` exchange from `Store energy` to `Split`. Leave `Detect energy limit` as its target. With **Logical Function**, create `Abandon toy prematurely` in `Child` and `Release energy` in `Energy Storage`.
-5. Add these exchanges with **Functional Exchange**:
+We will not be defining new actors or capabilities in this phase. (If these were required, we would need to go back and revise the earlier phases of our design.) We will use the **transition** feature of Capella to carry elements forward.
 
-| Source | Exchange | Target |
-|---|---|---|
-| `Store energy` | `Stored energy level` | `Split` |
-| `Split` | `System partially armed` | `Abandon toy prematurely` |
-| `Abandon toy prematurely` | `System partially armed and abandoned` | `Release energy` |
+### Transition of System Actors
 
-6. Remove `Limit size of projectiles accepted` using **Delete From Diagram**. Do not remove it from the model. Verify that the normal path still runs through `Detect energy limit` and that the abandonment branch reaches `Release energy` before a shot.
+In the following step, we will perform the transition of the System Actors to Logical Actors.
 
-## Make the Parent Teaches variant
+1.  Click **Perform an automated transition of System Actors** in the **Logical Architecture** tab of the **workflow**. <a href="/capella/toycatapult-tutorial/archive-assets/ImgLogicalArchitecture/6.png" class="tutorial-figure"><img src="/capella/toycatapult-tutorial/archive-assets/ImgLogicalArchitecture/6.png" alt="Logical Architecture — figure 1" loading="lazy" decoding="async" /></a> Click **Apply** in the Actor Transition dialog; and click OK in the pop-up dialog to confirm the action. The transition will be performed.
 
-Under **Representations per Category → Logical Architecture → Logical Architecture Blank**, run **Clone Diagram** on Child Plays, then **Rename** the new diagram to `[LAB] Logical Architecture View of Parent Teaches Scenario`. In the clone only:
+- Let us check the model elements in **Capella Project Explorer**. Expand the folder **ToyCatapult.aird → ToyCatapult → Logical Architecture → Structure**. <a href="/capella/toycatapult-tutorial/archive-assets/ImgLogicalArchitecture/7.png" class="tutorial-figure"><img src="/capella/toycatapult-tutorial/archive-assets/ImgLogicalArchitecture/7.png" alt="Logical Architecture — figure 2" loading="lazy" decoding="async" /></a> You will see that our system actors **Child**, **Parent**, **Projectile** and **Toy Train** are realized as logical actors.
 
-1. Use **Delete From Diagram** to remove Child’s `Issue release command` and the function `Detect release command from child` from the view.
-2. Show `Parent` and `Toy train` with **Actors**. Place `Child` and `Parent` on the left of the system, with `Projectile` and `Toy train` on the right.
-3. With **Manage Functional Allocation**, verify that `Detect release command from toy train` is allocated to `Lock and Release`. Use **Allocated Functions** to show it in that block. Show `Position catapult beside toy train track` and `Start toy train` in Parent, and `Travel around track` and `Issue release command` in Toy train. Keep Child’s function with the same name in the model, but not in this view.
+Recall that a lot of things happen during transitions from previous design phases. In this transition, functions defined in the System Analysis phase are also transferred as **logical functions** together with defined actor allocations.
 
-## Build the functional chains
+- In order to observe the transferred functions, expand the folder **ToyCatapult.aird → ToyCatapult → Logical Architecture → Logical Functions → Root Logical Function**. <a href="/capella/toycatapult-tutorial/archive-assets/ImgLogicalArchitecture/8.png" class="tutorial-figure"><img src="/capella/toycatapult-tutorial/archive-assets/ImgLogicalArchitecture/8.png" alt="Logical Architecture — figure 3" loading="lazy" decoding="async" /></a> In order to check whether the allocations are also transferred, (1) select the logical function **Escape catapult** in the project explorer, and (2) open the **Semantic Browser** tab at the bottom window. (3) You will observe that this function realized the system function with the same name. (4) You will also notice that the function is already allocated to the logical actor **Pet gerbil**. (5) Finally, observe that the functional exchanges have also been transferred from the previous design phase. <a href="/capella/toycatapult-tutorial/archive-assets/ImgLogicalArchitecture/9.png" class="tutorial-figure"><img src="/capella/toycatapult-tutorial/archive-assets/ImgLogicalArchitecture/9.png" alt="Logical Architecture — figure 4" loading="lazy" decoding="async" /></a> Many of these logical functions which realize system functions can be left as they are. But, some will need to be refined.
 
-In Child Plays, select the continuous path of exchanges from `Apply energy to toy` to `Fly and land`, including the section with Split. On that selection, choose **Functional Chain → Create a Functional Chain** and name the chain `Single Shot Functional Chain`. Repeat in Parent Teaches for `Train Shot Functional Chain`. If the menu item does not appear, check that your selection contains connected exchanges rather than just blocks.
+We observe that there were errors in the automated transition. The system function **Detect energy limit** did not give rise to a logical function of the same name. It should appear as a sub-function of the **Arm** function. Also, the system function **Transfer energy to projectile** did not give rise to a logical function of the same name. It should appear as a sub-function of the **Launch** function.
 
-The links below come from the reference Capella 6.0 model. Follow the common start, one release branch, and the common finish. This covers the normal shooting sequence; check the abandonment branch separately.
+<a href="/capella/toycatapult-tutorial/archive-assets/ImgLogicalArchitecture/8a.png" class="tutorial-figure"><img src="/capella/toycatapult-tutorial/archive-assets/ImgLogicalArchitecture/8a.png" alt="Logical Architecture — figure 5" loading="lazy" decoding="async" /></a>
 
-| Source | Exchange | Target |
-|---|---|---|
-| `Apply energy to toy` | `Energy from child` | `Store energy` |
-| `Store energy` | `Stored energy level` | `Split 20` |
-| `Split 20` | `Stored energy level` | `Detect energy limit` |
-| `Detect energy limit` | `Energy limit reached` | `Arm system` |
-| `Arm system` | `System armed` | `Stop applying energy to toy` |
-| `Stop applying energy to toy` | `System armed but unloaded` | `Load projectile` |
+Fortunately, we can force these transitions to occur. If these errors did not occur in your model, then skip the next steps.
 
-| Branch | Source | Exchange | Target |
-|---|---|---|---|
-| Child | `Load projectile` | `System armed and loaded` | `Issue release command` (Child) |
-| Child | `Issue release command` (Child) | `Release command` | `Detect release command from child` |
-| Train | `Load projectile` | `System armed and loaded` | `Position catapult beside toy train track` |
-| Train | `Position catapult beside toy train track` | `Catapult in position` | `Start toy train` |
-| Train | `Start toy train` | `Start train command` | `Travel around track` |
-| Train | `Travel around track` | `Catapult encountered beside track` | `Issue release command` (Toy train) |
-| Train | `Issue release command` (Toy train) | `Release command from toy train` | `Detect release command from toy train` |
+1.  In the **Project Explorer**, navigate to **ToyCatapult.aird → ToyCatapult → System Analysis → System Functions → Root System Function → Arm → Detect energy limit**. Right-click on this entry and select **Transitions → Functional Transition**. <a href="/capella/toycatapult-tutorial/archive-assets/ImgLogicalArchitecture/8b.png" class="tutorial-figure"><img src="/capella/toycatapult-tutorial/archive-assets/ImgLogicalArchitecture/8b.png" alt="Logical Architecture — figure 6" loading="lazy" decoding="async" /></a> Click **Apply** in the Functional Transition dialog. The transition will be performed. Confirm by checking the logical function **Arm** again. <a href="/capella/toycatapult-tutorial/archive-assets/ImgLogicalArchitecture/8c.png" class="tutorial-figure"><img src="/capella/toycatapult-tutorial/archive-assets/ImgLogicalArchitecture/8c.png" alt="Logical Architecture — figure 7" loading="lazy" decoding="async" /></a> This corrects one of the errors in transition: **Detect energy limit** is now a logical function as well.
+2.  Repeat the previous step but this time applied to **ToyCatapult.aird → ToyCatapult → System Analysis → System Functions → Root System Function → Launch → Transfer energy to projectile**. <a href="/capella/toycatapult-tutorial/archive-assets/ImgLogicalArchitecture/8d.png" class="tutorial-figure"><img src="/capella/toycatapult-tutorial/archive-assets/ImgLogicalArchitecture/8d.png" alt="Logical Architecture — figure 8" loading="lazy" decoding="async" /></a> This corrects the remaining error in transition: **Transfer energy to projectile** is now a logical function as well.
 
-| Source | Exchange | Target |
-|---|---|---|
-| `Detect release command from child` or `Detect release command from toy train` (depending on the branch) | `Catapult disarmed` | `Transfer energy to projectile` |
-| `Transfer energy to projectile` | `Energy transfer complete` | `Launch projectile` |
-| `Launch projectile` | `Energy transferred` | `Fly and land` |
+### Transition of Capabilities
 
-## Define the system states
+Now let us perform the transition of the capabilities. Note that we will require capabilities for defining our revised scenarios; each scenario must be related to a capability. Furthermore, we must make sure that none of the capabilities defined in earlier stages are ignored, and all are realized at this phase.
 
-From the LA tab, run **[MSM] Create a new Mode State Machine diagram**, choose `Logical System` and open `[MSM] Default Region`. Use **Initial** to add the `Initial` pseudostate and **State** to create the five states in the table. Use **Transition** to draw each arrow from its source to its target. In the transition properties, open **Triggers → …** to link the actual model exchange or function. Renaming the arrow alone does not set the trigger.
+1.  Click **Perform an automated transition of System Analysis Capabilities** in the **Logical Architecture** tab of the **workflow**. <a href="/capella/toycatapult-tutorial/archive-assets/ImgLogicalArchitecture/10.png" class="tutorial-figure"><img src="/capella/toycatapult-tutorial/archive-assets/ImgLogicalArchitecture/10.png" alt="Logical Architecture — figure 9" loading="lazy" decoding="async" /></a> Click Apply in the capability transition dialog; and click OK in the popup dialog to confirm the transition. In order to observe that the capabilities are transferred, expand the folder **ToyCatapult.aird → ToyCatapult → Logical Architecture → Capabilities**. <a href="/capella/toycatapult-tutorial/archive-assets/ImgLogicalArchitecture/11.png" class="tutorial-figure"><img src="/capella/toycatapult-tutorial/archive-assets/ImgLogicalArchitecture/11.png" alt="Logical Architecture — figure 10" loading="lazy" decoding="async" /></a>
 
-| From | To | Trigger |
-|---|---|---|
-| `Initial` | `Unloaded, stable, unarmed` | None |
-| `Unloaded, stable, unarmed` | `Unloaded, unstable, unarmed` | `Energy from child` |
-| `Unloaded, unstable, unarmed` | `Unloaded, stable, unarmed` | `System partially armed and abandoned` |
-| `Unloaded, unstable, unarmed` | `Unloaded, armed` | `Arm system` |
-| `Unloaded, armed` | `Loaded, armed` | `Projectile in system` |
-| `Loaded, armed` | `Loaded, unstable, unarmed` | `Catapult disarmed` |
-| `Loaded, unstable, unarmed` | `Unloaded, stable, unarmed` | `Energy transferred` |
+<span id="Component"></span>
 
-The short loop describes an abandoned attempt that returns to the stable state. To show that a function is available in a particular state, select `Unloaded, stable, unarmed` and associate it with `Store energy` under **Operational Activities / Functions → …**.
+## 3. Logical Components
 
-## Optional scenario: abandonment before arming
+As we have performed all the necessary transitions from the previous phase, we are ready to define our subsystems in Capella. Capella uses the term "Component" for what we would call "Subsystem" or "Module". We will use that terminology for the rest of the tutorial.
 
-1. Create an **[ES] Exchange Scenario**, attach it to the `Provide Safety` capability (as named in the reference model), and call it `[ES] Child Abandons Toy Prematurely Scenario`.
-2. With **Actors**, place `Child` on the left. With **Components**, place `Energy Storage` in the middle and `Logical System` on the right.
-3. With **Allocated Function**, place `Retrieve toy from storage`, `Apply energy to toy` and `Abandon toy prematurely` on Child, and `Store energy`, `Split 20` and `Release energy` on Energy Storage. Use **Functional Exchange** to connect the fragments with the following existing exchanges:
+1.  Click **\[LCBD\] Create a new Logical Component Breakdown diagram** in the **Logical Architecture** tab of the **workflow**. <a href="/capella/toycatapult-tutorial/archive-assets/ImgLogicalArchitecture/1.png" class="tutorial-figure"><img src="/capella/toycatapult-tutorial/archive-assets/ImgLogicalArchitecture/1.png" alt="Logical Architecture — figure 11" loading="lazy" decoding="async" /></a>
+2.  The LCBD diagram is created with all logical actors added to it automatically. Select all logical actors except the Logical System and hide them from the diagram (deleting them from the diagram is not an option). <a href="/capella/toycatapult-tutorial/archive-assets/ImgLogicalArchitecture/12a.png" class="tutorial-figure"><img src="/capella/toycatapult-tutorial/archive-assets/ImgLogicalArchitecture/12a.png" alt="Logical Architecture — figure 12" loading="lazy" decoding="async" /></a>
+3.  Use the **Logical Component** tool in the **Palette** to create four components attached to the Logical System actor: **Energy Storage**, **Projectile Containment**, **Lock and Release**, and **Launch**. The components are shown outside the Logical System with "contained in" arrows pointing to the Logical System. <a href="/capella/toycatapult-tutorial/archive-assets/ImgLogicalArchitecture/4.png" class="tutorial-figure"><img src="/capella/toycatapult-tutorial/archive-assets/ImgLogicalArchitecture/4.png" alt="Logical Architecture — figure 13" loading="lazy" decoding="async" /></a> Save and close the diagram.
 
-| Exchange | From | To |
-|---|---|---|
-| `Toy catapult in play area` | `Retrieve toy from storage` | `Apply energy to toy` (same lifeline) |
-| `Energy from child` | `Apply energy to toy` | `Store energy` |
-| `Stored energy level` | `Store energy` | `Split 20` |
-| `System partially armed` | `Split 20` | `Abandon toy prematurely` |
-| `System partially armed and abandoned` | `Abandon toy prematurely` | `Release energy` |
+<span id="Scenario"></span>
 
-4. With **Involved State / Mode**, mark `Unloaded, stable, unarmed`, then `Unloaded, unstable, unarmed`, then `Unloaded, stable, unarmed` on the Logical System lifeline. Check that the scenario does not launch a projectile.
+## 4. Scenario Analysis Using Architecture Views
 
-## Finish the overview
+In the [**System Analysis** tutorial](/capella/toycatapult-tutorial/03-system-analysis.html#ExchangeScenario) we conducted scenario analysis by going back and forth between architectural views, where we created and allocated functions to actors, and exchange scenario diagrams where we defined interactions between functions. In this phase, **Logical Architecture**, most of the functions and exchange interactions have already been defined (transitioned from the **System Analysis** phase). The main task we have is to allocate our system functions to the components of the logical architecture. We will do this primarily with architecture views, creating what some people refer to as "activity diagrams with swimlanes," though Capella doesn't use that terminology.
 
-Clone the Parent Teaches LAB as `[LAB] Logical Architecture Final`. Show the relevant functions hidden in the scenario views and arrange the components, actors and ports. Make two clones, `[LAB] Logical Architecture Single Shot Chain` and `[LAB] Logical Architecture Train Shot Chain`, and show the corresponding chain in each with **Functional Chains**. Check both release triggers, the return to a stable state, and that hidden elements are still in the model.
+1.  Click **\[LCBD\] Create a new Logical Architecture diagram** in the **Logical Architecture** tab of the **workflow**. <a href="/capella/toycatapult-tutorial/archive-assets/ImgLogicalArchitecture/12.png" class="tutorial-figure"><img src="/capella/toycatapult-tutorial/archive-assets/ImgLogicalArchitecture/12.png" alt="Logical Architecture — figure 14" loading="lazy" decoding="async" /></a> Name the new diagram **\[LAB\] Logical Architecture View of Child Plays Scenario**. Use the **Actors** and **Components** tools in the **Palette** to add the **Child** and **Projectile** actors as well as the **Logical System** and all its components to the diagram. Re-size the boxes as shown below. <a href="/capella/toycatapult-tutorial/archive-assets/ImgLogicalArchitecture/14.png" class="tutorial-figure"><img src="/capella/toycatapult-tutorial/archive-assets/ImgLogicalArchitecture/14.png" alt="Logical Architecture — figure 15" loading="lazy" decoding="async" /></a>
+2.  Use the **Manage Functional Allocation** tool in the **Palette** to add the **Store energy** function to the **Energy Storage** component block. <a href="/capella/toycatapult-tutorial/archive-assets/ImgLogicalArchitecture/15.png" class="tutorial-figure"><img src="/capella/toycatapult-tutorial/archive-assets/ImgLogicalArchitecture/15.png" alt="Logical Architecture — figure 16" loading="lazy" decoding="async" /></a> Continue using the **Manage Functional Allocation** tool to make the following allocations:
+    - **Detect energy limit** to **Lock and release**
+    - **Arm system** to **Lock and release**
+    - **Detect release command from child** to **Lock and release**
+    - **Hold projectile** to **Projectile Containment**
+    - **Limit size of projectiles accepted** to **Projectile Containment**
+    - **Transfer energy to projectile** to **Launch**
+    - **Launch projectile** to **Launch**
 
-[Physical architecture in the IFE example](05-physical-architecture.html)
+    Use styling techniques from the **System Analysis** tutorial to arrange the functions and ports as follows: <a href="/capella/toycatapult-tutorial/archive-assets/ImgLogicalArchitecture/16.png" class="tutorial-figure"><img src="/capella/toycatapult-tutorial/archive-assets/ImgLogicalArchitecture/16.png" alt="Logical Architecture — figure 17" loading="lazy" decoding="async" /></a>
+3.  Use the **Allocated Functions** tool to add the following functions to the **Child** block:
+    - **Apply energy to toy**
+    - **Stop applying energy to toy**
+    - **Load projectile**
+    - **Issue release command**
 
-[Original figures for this chapter](historical-figures.html#archive-logicalarchitecture)
+    Similarly, use the **Allocated Functions** tool to add all available functions to the **Projectile** block. Use styling techniques from the **System Analysis** tutorial to arrange the functions and ports as follows: <a href="/capella/toycatapult-tutorial/archive-assets/ImgLogicalArchitecture/17.png" class="tutorial-figure"><img src="/capella/toycatapult-tutorial/archive-assets/ImgLogicalArchitecture/17.png" alt="Logical Architecture — figure 18" loading="lazy" decoding="async" /></a>
+
+The main thing accomplished here was to allocate system functions to particular components. To illustrate that we can continue to flesh out our functional view of the system using the architecture diagram, let's add a branch to the scenario we are describing: It is possible that the child could abandon the toy before it is fully armed. In that case, the energy would be prematurely released and it would return to its unarmed state.
+
+1.  \(1\) Click the **Split** tool (in the **Functions** section of the **Palette**) and (2) click in the **Energy Storage** block to add a **Split** function. <a href="/capella/toycatapult-tutorial/archive-assets/ImgLogicalArchitecture/18.png" class="tutorial-figure"><img src="/capella/toycatapult-tutorial/archive-assets/ImgLogicalArchitecture/18.png" alt="Logical Architecture — figure 19" loading="lazy" decoding="async" /></a>
+2.  Drag the **out port** of the **Stored energy level** functional exchange from the **Store energy** function and reattach it to the **Split** function. <a href="/capella/toycatapult-tutorial/archive-assets/ImgLogicalArchitecture/19.png" class="tutorial-figure"><img src="/capella/toycatapult-tutorial/archive-assets/ImgLogicalArchitecture/19.png" alt="Logical Architecture — figure 20" loading="lazy" decoding="async" /></a>
+3.  Use the **Logical Function** tool to add a function, **Abandon toy prematurely**, to the **Child** block and another function, **Release energy**, to the **Energy Storage** block. <a href="/capella/toycatapult-tutorial/archive-assets/ImgLogicalArchitecture/20.png" class="tutorial-figure"><img src="/capella/toycatapult-tutorial/archive-assets/ImgLogicalArchitecture/20.png" alt="Logical Architecture — figure 21" loading="lazy" decoding="async" /></a>
+4.  Use the **Functional Exchange** tool to add the following functional exchange connections:
+    - From **Store energy** to **Split**, named **Stored energy level**
+    - From **Split** to **Abandon toy prematurely**, named **System partially armed**
+    - From **Abandon toy prematurely** to **Release energy**, named **System partially armed and abandoned**
+
+    <a href="/capella/toycatapult-tutorial/archive-assets/ImgLogicalArchitecture/21.png" class="tutorial-figure"><img src="/capella/toycatapult-tutorial/archive-assets/ImgLogicalArchitecture/21.png" alt="Logical Architecture — figure 22" loading="lazy" decoding="async" /></a>
+5.  Since this diagram is supposed to be an architectural view of the **Child Plays** scenario, it doesn't make sense to include the function **Limit size of projectiles accepted**. (1) Click on this function and (2) click the **Delete From Diagram** menu button. <a href="/capella/toycatapult-tutorial/archive-assets/ImgLogicalArchitecture/23.png" class="tutorial-figure"><img src="/capella/toycatapult-tutorial/archive-assets/ImgLogicalArchitecture/23.png" alt="Logical Architecture — figure 23" loading="lazy" decoding="async" /></a>
+6.  The final view of this diagram should look like this: <a href="/capella/toycatapult-tutorial/archive-assets/ImgLogicalArchitecture/24.png" class="tutorial-figure"><img src="/capella/toycatapult-tutorial/archive-assets/ImgLogicalArchitecture/24.png" alt="Logical Architecture — figure 24" loading="lazy" decoding="async" /></a> You may close the diagram now.
+
+The diagram we have just created, **\[LAB\] Logical Architecture View of Child Plays Scenario**, is in a style which could be called "activity diagram with swimlanes." Each vertical block is a swimlane for the associated actor or component, similar to a timeline in an exchange scenario diagram. The functions represent activities performed by that actor or component as part of the use case or scenario. Any functional exchange connector that crosses from one swimlane to another represents an interface between two components or actors or component-actor pairs. Let's create a similar activity diagram with swimlanes to describe the **Parent teaches** scenario. We can take advantage of the work we have already done by cloning the **\[LAB\] Logical Architecture View of Child Plays Scenario** diagram.
+
+1.  Use the **Project Explorer** to navigate to the entry for **\[LAB\] Logical Architecture View of Child Plays Scenario**. It is in the **ToyCatapult.aird → Representations per Category → Logical Architecture → Logical Architecture Blank** folder. Right-click on the entry and choose **Clone Diagram**. <a href="/capella/toycatapult-tutorial/archive-assets/ImgLogicalArchitecture/25.png" class="tutorial-figure"><img src="/capella/toycatapult-tutorial/archive-assets/ImgLogicalArchitecture/25.png" alt="Logical Architecture — figure 25" loading="lazy" decoding="async" /></a> Right-click on the entry for the cloned file, choose **Rename** and rename it as **\[LAB\] Logical Architecture View of Parent Teaches Scenario**. Then double-click the entry to open the new diagram.
+2.  Two functions need to be removed from the diagram for this view. Select the **Issue release command** and **Detect release command from child** functions and click **Delete From Diagram** in the menu. (Alternatively, right-click one of the selected functions and choose **Edit → Delete From Diagram**.) <a href="/capella/toycatapult-tutorial/archive-assets/ImgLogicalArchitecture/26.png" class="tutorial-figure"><img src="/capella/toycatapult-tutorial/archive-assets/ImgLogicalArchitecture/26.png" alt="Logical Architecture — figure 26" loading="lazy" decoding="async" /></a>
+3.  Double-click on the tab for the window to maximize the view and zoom out to have a larger working area. Use the **Actors** tool in the **Palette** to add blocks for the **Parent** and **Toy train**. Arrange the blocks so that **Child** and **Parent** blocks are to the left of the **Logical Systems** and the **Projectile** and **Toy train** are to the right. Extend the vertical height of each box to accommodate some more functions. <a href="/capella/toycatapult-tutorial/archive-assets/ImgLogicalArchitecture/27.png" class="tutorial-figure"><img src="/capella/toycatapult-tutorial/archive-assets/ImgLogicalArchitecture/27.png" alt="Logical Architecture — figure 27" loading="lazy" decoding="async" /></a>
+4.  Click the **Manage Function Allocation** tool and click anywhere in the **Lock and Release** block. Ensure that the **Detect release command from toy train** function has been allocated to this block. Click **OK**. <a href="/capella/toycatapult-tutorial/archive-assets/ImgLogicalArchitecture/28.png" class="tutorial-figure"><img src="/capella/toycatapult-tutorial/archive-assets/ImgLogicalArchitecture/28.png" alt="Logical Architecture — figure 28" loading="lazy" decoding="async" /></a> Use the **Allocated Functions** tool to add the **Detect release command from toy train** function to the diagram in the **Lock and Release** block. Fix the formats to match the style of the rest of the diagram. <a href="/capella/toycatapult-tutorial/archive-assets/ImgLogicalArchitecture/29.png" class="tutorial-figure"><img src="/capella/toycatapult-tutorial/archive-assets/ImgLogicalArchitecture/29.png" alt="Logical Architecture — figure 29" loading="lazy" decoding="async" /></a>
+5.  Use the **Allocated Functions** tool to add the **Position catapult beside toy train track** and **Start toy train** functions in the **Parent** block. Fix the formats. <a href="/capella/toycatapult-tutorial/archive-assets/ImgLogicalArchitecture/30.png" class="tutorial-figure"><img src="/capella/toycatapult-tutorial/archive-assets/ImgLogicalArchitecture/30.png" alt="Logical Architecture — figure 30" loading="lazy" decoding="async" /></a>
+6.  Use the **Allocated Functions** tool to add the **Travel around track** and **Issue release command** functions in the **Toy train** block. Fix the formats. <a href="/capella/toycatapult-tutorial/archive-assets/ImgLogicalArchitecture/31.png" class="tutorial-figure"><img src="/capella/toycatapult-tutorial/archive-assets/ImgLogicalArchitecture/31.png" alt="Logical Architecture — figure 31" loading="lazy" decoding="async" /></a> The completed **\[LAB\] Logical Architecture View of Child Plays Scenario** looks like this: <a href="/capella/toycatapult-tutorial/archive-assets/ImgLogicalArchitecture/32.png" class="tutorial-figure"><img src="/capella/toycatapult-tutorial/archive-assets/ImgLogicalArchitecture/32.png" alt="Logical Architecture — figure 32" loading="lazy" decoding="async" /></a> You may close this diagram.
+
+<span id="Chain"></span>
+
+## 5. Functional Chains
+
+In the previous sections, we have defined all logical functions and functional exchanges. They are sufficient to define our functional chains derived from user scenarios. We have also created architectural views that make the sequence of functions for each scenario, **Child plays** and **Parent teaches**, quite easy to see. We will take advantage of each of these views to define our two functional chains, **Single Shot Functional Chain** and **Train Shot Functional Chain**.
+
+1.  Use the **Project Explorer** to navigate to the **ToyCatapult.aird → Representations per Category → Logical Architecture → Logical Architecture Blank** folder. Double-click on each of the two entries in the folder to open the corresponding diagrams. <a href="/capella/toycatapult-tutorial/archive-assets/ImgLogicalArchitecture/33.png" class="tutorial-figure"><img src="/capella/toycatapult-tutorial/archive-assets/ImgLogicalArchitecture/33.png" alt="Logical Architecture — figure 33" loading="lazy" decoding="async" /></a> Activate the **\[LAB\] Logical Architecture View of Child Plays Scenario** diagram. Holding down the Shift or Ctrl key, select all the functional exchanges on the path from **Apply energy to toy** to **Fly and land**, including the **Split** function. Then, right-click on any of the selected functions and click **Functional Chain → Create a Functional Chain**. (If the menu item **Functional Chain** does not appear, it is likely that you have not selected a complete path of functional exchanges.) <a href="/capella/toycatapult-tutorial/archive-assets/ImgLogicalArchitecture/34.png" class="tutorial-figure"><img src="/capella/toycatapult-tutorial/archive-assets/ImgLogicalArchitecture/34.png" alt="Logical Architecture — figure 34" loading="lazy" decoding="async" /></a> Rename the resulting functional chain as **Single Shot Functional Chain**. <a href="/capella/toycatapult-tutorial/archive-assets/ImgLogicalArchitecture/35.png" class="tutorial-figure"><img src="/capella/toycatapult-tutorial/archive-assets/ImgLogicalArchitecture/35.png" alt="Logical Architecture — figure 35" loading="lazy" decoding="async" /></a>
+2.  Repeat the previous step using the **\[LAB\] Logical Architecture View of Parent Teaches Scenario** diagram. Rename the resulting functional chain as **Train Shot Functional Chain** <a href="/capella/toycatapult-tutorial/archive-assets/ImgLogicalArchitecture/36.png" class="tutorial-figure"><img src="/capella/toycatapult-tutorial/archive-assets/ImgLogicalArchitecture/36.png" alt="Logical Architecture — figure 36" loading="lazy" decoding="async" /></a> You may close this diagram.
+
+<span id="State"></span>
+
+## 6. System States
+
+In this section, we will define the states (or modes) of our system. There are at least two benefits of this type of analysis: Firstly, we formally define which functionalities are or should be available in which modes. Secondly, we may identify infinite loops of state changes which might be undesirable. We could then design ways to escape the loops, if necessary.
+
+1.  Click **\[MSM\] Create a new Mode State Machine diagram** in the **Logical Architecture** of the **workflow** window. <a href="/capella/toycatapult-tutorial/archive-assets/ImgLogicalArchitecture/40.png" class="tutorial-figure"><img src="/capella/toycatapult-tutorial/archive-assets/ImgLogicalArchitecture/40.png" alt="Logical Architecture — figure 37" loading="lazy" decoding="async" /></a>
+2.  The Selection dialog will pop up. <a href="/capella/toycatapult-tutorial/archive-assets/ImgLogicalArchitecture/40aa.png" class="tutorial-figure"><img src="/capella/toycatapult-tutorial/archive-assets/ImgLogicalArchitecture/40aa.png" alt="Logical Architecture — figure 38" loading="lazy" decoding="async" /></a> Observe that we could define the states of the entire system, of components, or even of the actors. In this tutorial, we will define the states for our **Logical System**. Select the **Logical System** and click Ok. Use the suggested name **\[MSM\] Default Region** or rename the diagram. Your diagram with an empty working area will be created.
+3.  \(1\) Click on the **Initial** tool in the **Palette**, (2) click anywhere in the working area to add the initial node, and (3) rename the node as **Initial**. <a href="/capella/toycatapult-tutorial/archive-assets/ImgLogicalArchitecture/40a.png" class="tutorial-figure"><img src="/capella/toycatapult-tutorial/archive-assets/ImgLogicalArchitecture/40a.png" alt="Logical Architecture — figure 39" loading="lazy" decoding="async" /></a>
+4.  (System State) = (Unloaded, stable, unarmed)  
+    (1) Click on the **State** tool in the **Palette**, (2) click anywhere in the working area to add the state, and (3) rename the node as **Unloaded, stable, unarmed**. <a href="/capella/toycatapult-tutorial/archive-assets/ImgLogicalArchitecture/41.png" class="tutorial-figure"><img src="/capella/toycatapult-tutorial/archive-assets/ImgLogicalArchitecture/41.png" alt="Logical Architecture — figure 40" loading="lazy" decoding="async" /></a>
+5.  Repeat the previous step for the following system states:
+    - Unloaded, unstable, unarmed
+    - Unloaded, armed
+    - Loaded, armed
+    - Loaded, unstable, unarmed
+
+    Finally, resize and reposition the states as shown in the following diagram. <a href="/capella/toycatapult-tutorial/archive-assets/ImgLogicalArchitecture/42.png" class="tutorial-figure"><img src="/capella/toycatapult-tutorial/archive-assets/ImgLogicalArchitecture/42.png" alt="Logical Architecture — figure 41" loading="lazy" decoding="async" /></a>
+6.  Firstly, we connect the **initial** node to the initial state **Unloaded, stable, unarmed**. (1) Click on the **Transition** tool in the **Palette**, (2) click the **initial** node, and (3) click the **Unloaded, stable, unarmed** state. <a href="/capella/toycatapult-tutorial/archive-assets/ImgLogicalArchitecture/43.png" class="tutorial-figure"><img src="/capella/toycatapult-tutorial/archive-assets/ImgLogicalArchitecture/43.png" alt="Logical Architecture — figure 42" loading="lazy" decoding="async" /></a> The state transition (also known as a "state change") represented by an arc will be added.
+7.  (From \| To \| Transition) = (Unloaded, stable, unarmed \| Unloaded, unstable, unarmed \| Energy from child)  
+    (1) Click on the **Transition** tool in the **Palette**, (2) click the **from** state **Unloaded, stable, unarmed**, and then (3) click the **to** state **Unloaded, unstable, unarmed**. <a href="/capella/toycatapult-tutorial/archive-assets/ImgLogicalArchitecture/44.png" class="tutorial-figure"><img src="/capella/toycatapult-tutorial/archive-assets/ImgLogicalArchitecture/44.png" alt="Logical Architecture — figure 43" loading="lazy" decoding="async" /></a> The transition will be added.
+8.  State transitions should be defined using functions or functional exchanges. In order to define when the transition happens, (1) click on the transition arc, and (2) click on the **...** button next to the **Triggers** field in the **Properties** window. <a href="/capella/toycatapult-tutorial/archive-assets/ImgLogicalArchitecture/45.png" class="tutorial-figure"><img src="/capella/toycatapult-tutorial/archive-assets/ImgLogicalArchitecture/45.png" alt="Logical Architecture — figure 44" loading="lazy" decoding="async" /></a> The Transfer dialog will appear, displaying functions and functional exchanges which are relevant to the **Logical System**. This transition happens with the **Energy from child** exchange. Double-click to select the functional exchange and click OK. <a href="/capella/toycatapult-tutorial/archive-assets/ImgLogicalArchitecture/46.png" class="tutorial-figure"><img src="/capella/toycatapult-tutorial/archive-assets/ImgLogicalArchitecture/46.png" alt="Logical Architecture — figure 45" loading="lazy" decoding="async" /></a> The transition arc will be labelled with the name of the functional exchange. <a href="/capella/toycatapult-tutorial/archive-assets/ImgLogicalArchitecture/47.png" class="tutorial-figure"><img src="/capella/toycatapult-tutorial/archive-assets/ImgLogicalArchitecture/47.png" alt="Logical Architecture — figure 46" loading="lazy" decoding="async" /></a>
+9.  Repeat the previous step for the remaining transitions listed below in the form (From \| To \| Transition):
+    - (Unloaded, unstable, unarmed \| Unloaded, stable, unarmed \| System partially armed and abandoned)
+    - (Unloaded, unstable, unarmed \| Unloaded, armed \| Arm system)
+    - (Unloaded, armed \| Loaded, armed \| Projectile in system)
+    - (Loaded, armed \| Loaded, unstable, unarmed \| Catapult disarmed)
+    - (Loaded, unstable, unarmed \| Unloaded, stable, unarmed \| Energy transferred)
+
+    Your final state transition diagram should look like the following. <a href="/capella/toycatapult-tutorial/archive-assets/ImgLogicalArchitecture/48.png" class="tutorial-figure"><img src="/capella/toycatapult-tutorial/archive-assets/ImgLogicalArchitecture/48.png" alt="Logical Architecture — figure 47" loading="lazy" decoding="async" /></a>
+
+- Using the state transition diagram, we can easily observe **infinite loops**. For instance, we have the following infinite loop in our project. <a href="/capella/toycatapult-tutorial/archive-assets/ImgLogicalArchitecture/49.png" class="tutorial-figure"><img src="/capella/toycatapult-tutorial/archive-assets/ImgLogicalArchitecture/49.png" alt="Logical Architecture — figure 48" loading="lazy" decoding="async" /></a> It is a good practice to check such loops and decide whether we need to take preventive action. This sequence of state transitions corresponds to a **misfire** and we conclude that this is not an undesirable behavior.
+- Although we will skip it in this tutorial, Capella allows us to specify the list of the functions that are available in each mode. In order to illustrate, (1) select the **Unloaded, stable, unarmed** state on the diagram, and (2) click the **...** button next to the **Operational Activities / Functions** field. <a href="/capella/toycatapult-tutorial/archive-assets/ImgLogicalArchitecture/50.png" class="tutorial-figure"><img src="/capella/toycatapult-tutorial/archive-assets/ImgLogicalArchitecture/50.png" alt="Logical Architecture — figure 49" loading="lazy" decoding="async" /></a> Double-click the **Store energy** function to select and click OK. Note that you may select multiple functions in the transfer dialog. <a href="/capella/toycatapult-tutorial/archive-assets/ImgLogicalArchitecture/51.png" class="tutorial-figure"><img src="/capella/toycatapult-tutorial/archive-assets/ImgLogicalArchitecture/51.png" alt="Logical Architecture — figure 50" loading="lazy" decoding="async" /></a>
+
+<span id="Exchange"></span>
+
+## 7. Exchange Scenarios
+
+Following the Arcadia process, we should create scenarios to support each of the logical architecture capabilities. That would be quite tedious for this tutorial, so we will skip that. However, simply to illustrate the steps, we offer the following optional exercise.
+
+- Click the **\[ES\] Create a new Exchange Scenario** button in the **Logical Architecture** tab of the **workflow**. <a href="/capella/toycatapult-tutorial/archive-assets/ImgLogicalArchitecture/52.png" class="tutorial-figure"><img src="/capella/toycatapult-tutorial/archive-assets/ImgLogicalArchitecture/52.png" alt="Logical Architecture — figure 51" loading="lazy" decoding="async" /></a> Link it to the **Provide safety** capability: <a href="/capella/toycatapult-tutorial/archive-assets/ImgLogicalArchitecture/53.png" class="tutorial-figure"><img src="/capella/toycatapult-tutorial/archive-assets/ImgLogicalArchitecture/53.png" alt="Logical Architecture — figure 52" loading="lazy" decoding="async" /></a> and name it **\[ES\] Child Abandons Toy Prematurely Scenario**. <a href="/capella/toycatapult-tutorial/archive-assets/ImgLogicalArchitecture/54.png" class="tutorial-figure"><img src="/capella/toycatapult-tutorial/archive-assets/ImgLogicalArchitecture/54.png" alt="Logical Architecture — figure 53" loading="lazy" decoding="async" /></a> Using the **Components** tool, add timelines for the **Logical System** and the **Energy Storage** components. <a href="/capella/toycatapult-tutorial/archive-assets/ImgLogicalArchitecture/55.png" class="tutorial-figure"><img src="/capella/toycatapult-tutorial/archive-assets/ImgLogicalArchitecture/55.png" alt="Logical Architecture — figure 54" loading="lazy" decoding="async" /></a> Put the **Logical System** timeline on the far right. <a href="/capella/toycatapult-tutorial/archive-assets/ImgLogicalArchitecture/56.png" class="tutorial-figure"><img src="/capella/toycatapult-tutorial/archive-assets/ImgLogicalArchitecture/56.png" alt="Logical Architecture — figure 55" loading="lazy" decoding="async" /></a> Using the **Actors** tool, add a timeline for the **Child** and place it on the left. <a href="/capella/toycatapult-tutorial/archive-assets/ImgLogicalArchitecture/57.png" class="tutorial-figure"><img src="/capella/toycatapult-tutorial/archive-assets/ImgLogicalArchitecture/57.png" alt="Logical Architecture — figure 56" loading="lazy" decoding="async" /></a> Use the **Allocated Function** tool to add the following state fragments. <a href="/capella/toycatapult-tutorial/archive-assets/ImgLogicalArchitecture/57a.png" class="tutorial-figure"><img src="/capella/toycatapult-tutorial/archive-assets/ImgLogicalArchitecture/57a.png" alt="Logical Architecture — figure 57" loading="lazy" decoding="async" /></a> Use the **Functional Exchange** tool to add the existing exchange **Toy catapult in play area**. <a href="/capella/toycatapult-tutorial/archive-assets/ImgLogicalArchitecture/57b.png" class="tutorial-figure"><img src="/capella/toycatapult-tutorial/archive-assets/ImgLogicalArchitecture/57b.png" alt="Logical Architecture — figure 58" loading="lazy" decoding="async" /></a> Similarly, add the remaining existing functional exchanges as shown in this diagram: <a href="/capella/toycatapult-tutorial/archive-assets/ImgLogicalArchitecture/57c.png" class="tutorial-figure"><img src="/capella/toycatapult-tutorial/archive-assets/ImgLogicalArchitecture/57c.png" alt="Logical Architecture — figure 59" loading="lazy" decoding="async" /></a> Adjust the formatting: <a href="/capella/toycatapult-tutorial/archive-assets/ImgLogicalArchitecture/57d.png" class="tutorial-figure"><img src="/capella/toycatapult-tutorial/archive-assets/ImgLogicalArchitecture/57d.png" alt="Logical Architecture — figure 60" loading="lazy" decoding="async" /></a>
+
+We attached this simple scenario to the **Provides safety** capability because it is a scenario that should be tested to ensure the toy safely releases its energy in the case where the child abandons it before completely arming it.
+
+We use this simple scenario to illustrate one more feature of exchange scenarios: we can label them with system states.
+
+- \(1\) Click the **Involved State / Mode** tool and (2) click on the **Logical System** timeline. Select the state **Unloaded, stable, unarmed** from the transfer dialog and click OK. <a href="/capella/toycatapult-tutorial/archive-assets/ImgLogicalArchitecture/57e.png" class="tutorial-figure"><img src="/capella/toycatapult-tutorial/archive-assets/ImgLogicalArchitecture/57e.png" alt="Logical Architecture — figure 61" loading="lazy" decoding="async" /></a>
+- Repeat the previous step adding states **Unloaded, unstable, unarmed** and **Unloaded, stable, unarmed** as shown. <a href="/capella/toycatapult-tutorial/archive-assets/ImgLogicalArchitecture/57f.png" class="tutorial-figure"><img src="/capella/toycatapult-tutorial/archive-assets/ImgLogicalArchitecture/57f.png" alt="Logical Architecture — figure 62" loading="lazy" decoding="async" /></a> The completed scenario looks like this: <a href="/capella/toycatapult-tutorial/archive-assets/ImgLogicalArchitecture/57g.png" class="tutorial-figure"><img src="/capella/toycatapult-tutorial/archive-assets/ImgLogicalArchitecture/57g.png" alt="Logical Architecture — figure 63" loading="lazy" decoding="async" /></a>
+
+<span id="Architecture"></span>
+
+## 8. Logical Architecture
+
+We are now ready to develop the final product of this design phase: a final Logical Architecture diagram to show all functions and interactions compactly. The techniques to create this diagram are almost identical what was covered in the **System Analysis** tutorial so we make this an optional exercise. We just show the final diagram for you to imitate if you so choose.
+
+- By cloning the **\[LAB\] Logical Architecture View of Parent Teaches Scenario**, adding missing functions and rearranging boxes and ports, we arrive at a final architecture diagram called **\[LAB\] Logical Architecture Final**. Note: you can add or remove functional chains from a diagram using the **Functional Chains** tool in the palette. <a href="/capella/toycatapult-tutorial/archive-assets/ImgLogicalArchitecture/37.png" class="tutorial-figure"><img src="/capella/toycatapult-tutorial/archive-assets/ImgLogicalArchitecture/37.png" alt="Logical Architecture — figure 64" loading="lazy" decoding="async" /></a>
+- By cloning the **\[LAB\] Logical Architecture Final** and adding one of the functional chains, we derive a diagram called **\[LAB\] Logical Architecture Single Shot Chain**. <a href="/capella/toycatapult-tutorial/archive-assets/ImgLogicalArchitecture/38.png" class="tutorial-figure"><img src="/capella/toycatapult-tutorial/archive-assets/ImgLogicalArchitecture/38.png" alt="Logical Architecture — figure 65" loading="lazy" decoding="async" /></a>
+- By cloning the **\[LAB\] Logical Architecture Final** and adding the remaining functional chain, we derive a diagram called **\[LAB\] Logical Architecture Train Shot Chain**. <a href="/capella/toycatapult-tutorial/archive-assets/ImgLogicalArchitecture/39.png" class="tutorial-figure"><img src="/capella/toycatapult-tutorial/archive-assets/ImgLogicalArchitecture/39.png" alt="Logical Architecture — figure 66" loading="lazy" decoding="async" /></a>
+
+This completes the **Logical Architecture** tutorial.
+
+*Source cited in the original tutorial:*
+
+Daellenbach, H., McNickle, D., & Dye, S. (2012). Management science: decision-making through systems thinking. Palgrave Macmillan.

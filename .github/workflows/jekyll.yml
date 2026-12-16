@@ -95,6 +95,8 @@ jobs:
             cmp "$recipe" "_site/recipes/recipe/$slug.cook"
             cmp "recipes/$slug.webp" "_site/recipes/api/static/$slug.webp"
           done
+      - name: Restore and verify the ToyCatapult tutorial figures
+        run: python3 _toycatapult_archive/restore.py _site/capella/toycatapult-tutorial/archive-assets --check-site
       - name: Upload artifact
         if: github.event_name != 'pull_request'
         # Automatically uploads an artifact from the './_site' directory by default

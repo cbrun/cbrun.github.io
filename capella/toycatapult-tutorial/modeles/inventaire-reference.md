@@ -1,6 +1,7 @@
 ---
 permalink: /capella/toycatapult-tutorial/modeles/inventaire-reference.html
 layout: page
+author: toycatapult
 lang: en
 title: "Original ToyCatapult project inventory"
 share: false

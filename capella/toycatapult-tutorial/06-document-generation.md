@@ -1,50 +1,79 @@
 ---
-permalink: /capella/toycatapult-tutorial/06-document-generation.html
-layout: page
-lang: en
-title: "06. Generating and sharing project outputs"
+layout: "page"
+lang: "en"
+title: "Document Generation"
+permalink: "/capella/toycatapult-tutorial/06-document-generation.html"
+author: "toycatapult"
 share: false
 ---
 
-Original tutorial by **Uğur Arıkan and Peter Jackson**, Singapore University of Technology and Design (Capella 6.0). Adaptation by Cédric Brun.
+[Original archived page](https://web.archive.org/web/20250826113655/https://gettingdesignright.com/GDR-Educate/Capella_Tutorial_v6_0/DocumentGeneration.html) · [Tutorial contents](/capella/toycatapult-tutorial/)
 
-[Tutorial contents](./)
+Original tutorial by **Uğur Arıkan and Peter Jackson**, Singapore University of Technology and Design (Capella 6.0). Reproduced from the Internet Archive with permission from Peter Jackson.
 
-![Diagram from the Capella walkthrough](images/64-reimport-lab-final.jpg)
+Last updated on 23 June 2023.
 
-*Screenshot from Cédric Brun’s walkthrough on a later version of Capella.*
+We have successfully completed designing our system, the **Toy Catapult**, to a Logical Architecture level of detail. In this tutorial, we show how to export your model in several ways to share with others.
 
-[See the authors’ Capella 6.0 screenshot](https://web.archive.org/web/20250826113656im_/https://gettingdesignright.com/GDR-Educate/Capella_Tutorial_v6_0/ImgDocumentGeneration/24.PNG)
+This tutorial will demonstrate three export features of Capella. In the first method, all diagrams are exported as images. You may then copy and paste these images into other documents. The second method exports information and diagrams about all objects in your model as html files. You can compress the resulting folder and send it to your colleagues to de-compress and read. Because the files are in HTML format, with imbedded javascript for interactivity, your colleagues can explore your model in a browser without having to install Capella. The third method exports the entire model as a compressed file which fellow Capella users can import directly. Using an exported version of the completed Toy Catapult model, we will also show you how to import it into a new workspace.
 
-[Archived original chapter](https://web.archive.org/web/20250826113655/https://gettingdesignright.com/GDR-Educate/Capella_Tutorial_v6_0/DocumentGeneration.html) · [Illustrations](illustrations.html)
+[1. Export Representations as Images](#ExportImages) [2. Export Representations as HTML Files](#ExportHTML) [3. Export Capella Model as Zip file](#ExportModel) [4. Import Capella Model from Zip file](#ImportModel) <span id="ExportImages"></span>
 
-Once the logical architecture is complete, choose an export for your audience: images for a document, HTML for browser-based review, or a ZIP project for someone who will continue working in Capella. Use a copy when installing an add-on or migrating a model.
+## 1. Export Representations as Images
 
-## Export representations as images
+- \(1\) Right-click on **ToyCatapult** in the **Capella Project Explorer**, and (2) click **New → Folder**. <a href="/capella/toycatapult-tutorial/archive-assets/ImgDocumentGeneration/24.png" class="tutorial-figure"><img src="/capella/toycatapult-tutorial/archive-assets/ImgDocumentGeneration/24.png" alt="Document Generation — figure 1" loading="lazy" decoding="async" /></a> Name the folder as **Images**. <a href="/capella/toycatapult-tutorial/archive-assets/ImgDocumentGeneration/25.png" class="tutorial-figure"><img src="/capella/toycatapult-tutorial/archive-assets/ImgDocumentGeneration/25.png" alt="Document Generation — figure 2" loading="lazy" decoding="async" /></a> We will use the **Images** folder to locate our diagrams as images.
+- \(1\) Right-click on **ToyCatapult.aird** in the **Capella Project Explorer**, and (2) click **Export representations as images**. <a href="/capella/toycatapult-tutorial/archive-assets/ImgDocumentGeneration/23.png" class="tutorial-figure"><img src="/capella/toycatapult-tutorial/archive-assets/ImgDocumentGeneration/23.png" alt="Document Generation — figure 3" loading="lazy" decoding="async" /></a>
+- In the dialog window, browse the **Images** folder we have just created, and click OK. <a href="/capella/toycatapult-tutorial/archive-assets/ImgDocumentGeneration/26.png" class="tutorial-figure"><img src="/capella/toycatapult-tutorial/archive-assets/ImgDocumentGeneration/26.png" alt="Document Generation — figure 4" loading="lazy" decoding="async" /></a> <a href="/capella/toycatapult-tutorial/archive-assets/ImgDocumentGeneration/26a.png" class="tutorial-figure"><img src="/capella/toycatapult-tutorial/archive-assets/ImgDocumentGeneration/26a.png" alt="Document Generation — figure 5" loading="lazy" decoding="async" /></a>
+- The images will be exported. Open the **/ToyCatapult/Images** folder to check and view the diagrams. <a href="/capella/toycatapult-tutorial/archive-assets/ImgDocumentGeneration/27.png" class="tutorial-figure"><img src="/capella/toycatapult-tutorial/archive-assets/ImgDocumentGeneration/27.png" alt="Document Generation — figure 6" loading="lazy" decoding="async" /></a> Double-click on any entry in the folder to view the image.
 
-1. In **Capella Project Explorer**, right-click the `ToyCatapult` project, choose **New → Folder** and create `Images`.
-2. Right-click `ToyCatapult.aird` and choose **Export representations as images**. Select the `Images` folder and confirm.
-3. Open an image from the folder. Check the diagram, labels and framing before including it in a document. Export the affected images again if the model changes.
+You can import any of these images into your MS Word or MS Powerpoint presentations. But that is a manual operation and if you change the model, you may have to update your documents with the revised diagrams. It would be nice to have more automatic document generation. That is what the next feature provides.
 
-## Generate XHTML documentation (optional add-on)
+<span id="ExportHTML"></span>
 
-1. Choose a version of **XHTML Documentation Generation** compatible with your Capella install. For the drop-in used with Capella 6.0, extract the archive, copy `CapellaXHTMLDocGen` into the product’s `dropins` folder and restart in the same workspace. Check compatibility before combining different product and add-on versions.
-2. In the ToyCatapult Activity Explorer, open **Documentation** and write an introduction for the model. You can also use **Summary** and **Description** in individual model elements’ properties.
-3. Create an `HTML` folder using **New → Folder** on the project. Right-click `ToyCatapult.aird` and choose **HTML Documentation Generation**. Select `HTML` and click **Finish**.
-4. Open `HTML/output/index.html`, select `ToyCatapult`, and check the introduction, navigation tree, an element page and a diagram. If you share the output, package the entire folder and test a copy from another location. An index page alone is insufficient, and references to local files can make some images non-portable.
+## 2. Export Representations as HTML Files
 
-## Export the Capella project as a ZIP
+Note that this method provides a more convenient product that contains all diagrams and all objects in the model database. It also allows for easy navigation among these objects. In order to generate the html files, we need to use a **Capella dropin**. If you are using a lab computer at SUTD, it is likely that this dropin has already been installed.
 
-Choose **File → Export → General → Archive File**, click **Next**, select the `ToyCatapult` project, choose a destination file and click **Finish**. Check for `.project`, `ToyCatapult.aird`, `ToyCatapult.capella` and `ToyCatapult.afm` in the archive. A project ZIP does not contain Capella itself or the XHTML add-on.
+- Download the **XHTML Documentation Generation** dropin by checking for **XHTML Documentation Generation Dropin** file in the **Add-ons** section of the following **PolarSys** website:  
+  [Capella Extensions - Add-ons](https://web.archive.org/web/20250826113655/https://www.polarsys.org/capella/download.html#capellaExtensions)  
+  Look for <a href="/capella/toycatapult-tutorial/archive-assets/ImgDocumentGeneration/27a.png" class="tutorial-figure"><img src="/capella/toycatapult-tutorial/archive-assets/ImgDocumentGeneration/27a.png" alt="Document Generation — figure 7" loading="lazy" decoding="async" /></a> and click on **Download**. Choose **Dropin of the latest version. <a href="/capella/toycatapult-tutorial/archive-assets/ImgDocumentGeneration/27b.png" class="tutorial-figure"><img src="/capella/toycatapult-tutorial/archive-assets/ImgDocumentGeneration/27b.png" alt="Document Generation — figure 8" loading="lazy" decoding="async" /></a> Unzip the downloaded file: <a href="/capella/toycatapult-tutorial/archive-assets/ImgDocumentGeneration/28.png" class="tutorial-figure"><img src="/capella/toycatapult-tutorial/archive-assets/ImgDocumentGeneration/28.png" alt="Document Generation — figure 9" loading="lazy" decoding="async" /></a> Right-click on the extracted folder and copy the folder. <a href="/capella/toycatapult-tutorial/archive-assets/ImgDocumentGeneration/29.png" class="tutorial-figure"><img src="/capella/toycatapult-tutorial/archive-assets/ImgDocumentGeneration/29.png" alt="Document Generation — figure 10" loading="lazy" decoding="async" /></a> Open **Capella_6_0 → dropins** folder (or your current Capella installation folder and dropins sub-folder) and paste the **CapellaXHTMLDocGen** folder. <a href="/capella/toycatapult-tutorial/archive-assets/ImgDocumentGeneration/30.png" class="tutorial-figure"><img src="/capella/toycatapult-tutorial/archive-assets/ImgDocumentGeneration/30.png" alt="Document Generation — figure 11" loading="lazy" decoding="async" /></a> <a href="/capella/toycatapult-tutorial/archive-assets/ImgDocumentGeneration/31.png" class="tutorial-figure"><img src="/capella/toycatapult-tutorial/archive-assets/ImgDocumentGeneration/31.png" alt="Document Generation — figure 12" loading="lazy" decoding="async" /></a>**
+- Restart the **Capella** project: (1) close Capella, and (2) open Capella in the same workspace.
 
-## Import the authors’ project
+This add-on will enable **HTML Documentation Generation** feature. You may use the feature directly to create the default documentation. On the other hand, the following steps will illustrate how to add more details using the **Documentation** page.
 
-Download [ToyCatapultExport.zip](https://web.archive.org/web/20250829154459id_/https://gettingdesignright.com/GDR-Educate/Capella_Tutorial_v6_0/Downloads/ToyCatapultExport.zip), the original Capella 6.0 project archive. Keep an unmodified copy. A later Capella version may require migration. Migrate a working copy and record that separately from a test on 6.0.
+- Open the **Documentation** tab of the ToyCatapult Activity Explorer. <a href="/capella/toycatapult-tutorial/archive-assets/ImgDocumentGeneration/32.png" class="tutorial-figure"><img src="/capella/toycatapult-tutorial/archive-assets/ImgDocumentGeneration/32.png" alt="Document Generation — figure 13" loading="lazy" decoding="async" /></a>
+- Add whatever formatted text you would like for an introduction to the model. <a href="/capella/toycatapult-tutorial/archive-assets/ImgDocumentGeneration/33.png" class="tutorial-figure"><img src="/capella/toycatapult-tutorial/archive-assets/ImgDocumentGeneration/33.png" alt="Document Generation — figure 14" loading="lazy" decoding="async" /></a>
 
-1. Choose **File → Switch Workspace → Other → Browse**, select an empty directory such as `ToyCatapultImport` and choose **Launch**. Close the welcome screen if needed.
-2. In the new workspace, choose **File → Open Projects from File System**, click **Archive**, choose the ZIP and select the `ToyCatapult` project. Click **Finish**.
-3. Open `ToyCatapult.aird`. Open the `[OAIB] Root Operational Activity` representation and check its contents. To check the logical model as well, open `[LAB] Logical Architecture Final`.
+<!-- -->
 
-[Class diagrams](07-class-diagrams.html)
+- Right-click on **ToyCatapult** in the **Capella Project Explorer**, and click **New → Folder**. Name the folder as **HTML**. <a href="/capella/toycatapult-tutorial/archive-assets/ImgDocumentGeneration/35.png" class="tutorial-figure"><img src="/capella/toycatapult-tutorial/archive-assets/ImgDocumentGeneration/35.png" alt="Document Generation — figure 15" loading="lazy" decoding="async" /></a> We will use the **HTML** folder to locate our HTML files.
+- Right-click on **ToyCatapult.aird** in the **Capella Project Explorer**, and click **HTML Documentation Generation**. <a href="/capella/toycatapult-tutorial/archive-assets/ImgDocumentGeneration/36.png" class="tutorial-figure"><img src="/capella/toycatapult-tutorial/archive-assets/ImgDocumentGeneration/36.png" alt="Document Generation — figure 16" loading="lazy" decoding="async" /></a> In the pop-up window, browse to the **HTML** folder; and click Finish. <a href="/capella/toycatapult-tutorial/archive-assets/ImgDocumentGeneration/37.png" class="tutorial-figure"><img src="/capella/toycatapult-tutorial/archive-assets/ImgDocumentGeneration/37.png" alt="Document Generation — figure 17" loading="lazy" decoding="async" /></a> This process may take some time.
+- Double-click **ToyCatapult → HTML → output → index.html**. <a href="/capella/toycatapult-tutorial/archive-assets/ImgDocumentGeneration/38.png" class="tutorial-figure"><img src="/capella/toycatapult-tutorial/archive-assets/ImgDocumentGeneration/38.png" alt="Document Generation — figure 18" loading="lazy" decoding="async" /></a> The index page will open. Double-click the window header to maximize its size. The index page will list the models. <a href="/capella/toycatapult-tutorial/archive-assets/ImgDocumentGeneration/39.png" class="tutorial-figure"><img src="/capella/toycatapult-tutorial/archive-assets/ImgDocumentGeneration/39.png" alt="Document Generation — figure 19" loading="lazy" decoding="async" /></a> Click on the only model in the list, **ToyCatapult**. <a href="/capella/toycatapult-tutorial/archive-assets/ImgDocumentGeneration/40.png" class="tutorial-figure"><img src="/capella/toycatapult-tutorial/archive-assets/ImgDocumentGeneration/40.png" alt="Document Generation — figure 20" loading="lazy" decoding="async" /></a> Notice that the HTML file has a navigation menu on the left, which matches the Project Explorer index in Capella. Furthermore, notice the **Documentation** page of the project is used for the top level introduction. You can add further documentation to model elements by filling the **Summary** and **Description** fields in the **Properties** window for any Capella model element.
+- As a final note, you may use the HTML files with your favorite browser. The HTML files are located in **CapellaTutorial → ToyCatapult → HTML**. <a href="/capella/toycatapult-tutorial/archive-assets/ImgDocumentGeneration/41.png" class="tutorial-figure"><img src="/capella/toycatapult-tutorial/archive-assets/ImgDocumentGeneration/41.png" alt="Document Generation — figure 21" loading="lazy" decoding="async" /></a> Imagine zipping the HTML folder into a compressed file and e-mailing to other members of your team. They do not need to have Capella installed to be able to view your model in great detail.
 
-[Original figures for this chapter](historical-figures.html#archive-documentgeneration)
+<span id="ExportModel"></span>
+
+## 3. Export Capella Model as Zip file
+
+Follow these steps to share your Capella model with a fellow Capella user.
+
+- Click **File → Export**: <a href="/capella/toycatapult-tutorial/archive-assets/ImgDocumentGeneration/42.png" class="tutorial-figure"><img src="/capella/toycatapult-tutorial/archive-assets/ImgDocumentGeneration/42.png" alt="Document Generation — figure 22" loading="lazy" decoding="async" /></a> and select **General → Archive File**. Then click **Next**. <a href="/capella/toycatapult-tutorial/archive-assets/ImgDocumentGeneration/43.png" class="tutorial-figure"><img src="/capella/toycatapult-tutorial/archive-assets/ImgDocumentGeneration/43.png" alt="Document Generation — figure 23" loading="lazy" decoding="async" /></a> Select the **ToyCatapult** folder , then click **Browse** to specify a location and file name to use. I choose "ToyCatapultExport.zip". Click **Finish**. <a href="/capella/toycatapult-tutorial/archive-assets/ImgDocumentGeneration/44.png" class="tutorial-figure"><img src="/capella/toycatapult-tutorial/archive-assets/ImgDocumentGeneration/44.png" alt="Document Generation — figure 24" loading="lazy" decoding="async" /></a>
+- E-mail the resulting file to a fellow Capella user. Steps for importing a Capella model are in the next section.
+- 
+
+<span id="ImportModel"></span>
+
+## 4. Import Capella Model from Zip file
+
+Follow these steps to import a Capella model shared with you from a fellow Capella user. This section assumes you are using the same version of Capella used to create the model. There may be additional model migration steps required if your version is more recent.
+
+- Download a copy of the Toy Catapult compressed file by clicking on this link: [ToyCatapultExport.zip](/capella/toycatapult-tutorial/archive-assets/Downloads/ToyCatapultExport.zip) Note: this model was created using Capella v6.0. If you have a more recent version of Capella, you may need to migrate the model. Please refer to Capella documentation for migration instructions.
+- To avoid confusing the imported model with the original model, let's open a new workspace. Click **File → Switch Workspace → Other**. <a href="/capella/toycatapult-tutorial/archive-assets/ImgDocumentGeneration/45.png" class="tutorial-figure"><img src="/capella/toycatapult-tutorial/archive-assets/ImgDocumentGeneration/45.png" alt="Document Generation — figure 25" loading="lazy" decoding="async" /></a> Click **Browse** and navigate to a new folder. (I created a folder called "ToyCatapultImport" for use as a new workspace.) Then click **Launch. <a href="/capella/toycatapult-tutorial/archive-assets/ImgDocumentGeneration/46.png" class="tutorial-figure"><img src="/capella/toycatapult-tutorial/archive-assets/ImgDocumentGeneration/46.png" alt="Document Generation — figure 26" loading="lazy" decoding="async" /></a> Capella will close and then re-open using this new workspace. You may see a welcome page which you should delete for the next step.**
+- In the new workspace, click **File → Open Projects from File System**. <a href="/capella/toycatapult-tutorial/archive-assets/ImgDocumentGeneration/49.png" class="tutorial-figure"><img src="/capella/toycatapult-tutorial/archive-assets/ImgDocumentGeneration/49.png" alt="Document Generation — figure 27" loading="lazy" decoding="async" /></a> Click **Archive** in the import dialog. <a href="/capella/toycatapult-tutorial/archive-assets/ImgDocumentGeneration/50.png" class="tutorial-figure"><img src="/capella/toycatapult-tutorial/archive-assets/ImgDocumentGeneration/50.png" alt="Document Generation — figure 28" loading="lazy" decoding="async" /></a> Navigate to the downloaded archive file "ToyCatapultExport.zip" and click Open. <a href="/capella/toycatapult-tutorial/archive-assets/ImgDocumentGeneration/51.png" class="tutorial-figure"><img src="/capella/toycatapult-tutorial/archive-assets/ImgDocumentGeneration/51.png" alt="Document Generation — figure 29" loading="lazy" decoding="async" /></a> Back in the import dialog, if there are multiple models, select only the first one and click **Finish**. <a href="/capella/toycatapult-tutorial/archive-assets/ImgDocumentGeneration/52.png" class="tutorial-figure"><img src="/capella/toycatapult-tutorial/archive-assets/ImgDocumentGeneration/52.png" alt="Document Generation — figure 30" loading="lazy" decoding="async" /></a> If this step was successful, you will see a model loaded into the Project Explorer. <a href="/capella/toycatapult-tutorial/archive-assets/ImgDocumentGeneration/53.png" class="tutorial-figure"><img src="/capella/toycatapult-tutorial/archive-assets/ImgDocumentGeneration/53.png" alt="Document Generation — figure 31" loading="lazy" decoding="async" /></a>
+- I chose to rename the master folder to "ToyCatapultImport": <a href="/capella/toycatapult-tutorial/archive-assets/ImgDocumentGeneration/54.png" class="tutorial-figure"><img src="/capella/toycatapult-tutorial/archive-assets/ImgDocumentGeneration/54.png" alt="Document Generation — figure 32" loading="lazy" decoding="async" /></a>
+- Double-click on the "ToyCatapult.aird" component. This should complete the load process. <a href="/capella/toycatapult-tutorial/archive-assets/ImgDocumentGeneration/55.png" class="tutorial-figure"><img src="/capella/toycatapult-tutorial/archive-assets/ImgDocumentGeneration/55.png" alt="Document Generation — figure 33" loading="lazy" decoding="async" /></a>
+- To verify that you have received a full copy of the Toy Catapult model, double-click on the "\[OAIB} Root Operational Activity" diagram. <a href="/capella/toycatapult-tutorial/archive-assets/ImgDocumentGeneration/56.png" class="tutorial-figure"><img src="/capella/toycatapult-tutorial/archive-assets/ImgDocumentGeneration/56.png" alt="Document Generation — figure 34" loading="lazy" decoding="async" /></a> If this is what you see, then we have successfully shared a model with each other.
+
+*Source cited in the original tutorial:*
+
+Gharajedaghi, J. (2011). Systems thinking: Managing chaos and complexity: A platform for designing business architecture. Elsevier.

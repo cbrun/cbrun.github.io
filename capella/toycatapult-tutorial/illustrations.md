@@ -1,6 +1,7 @@
 ---
 permalink: /capella/toycatapult-tutorial/illustrations.html
 layout: page
+author: toycatapult
 lang: en
 title: "ToyCatapult illustrations"
 share: false
@@ -8,7 +9,7 @@ share: false
 
 [Tutorial contents](./)
 
-Original tutorial: **Uğur Arıkan et Peter Jackson**, Singapore University of Technology and Design (Capella 6.0).
+Original tutorial: **Uğur Arıkan and Peter Jackson**, Singapore University of Technology and Design (Capella 6.0).
 
 The screenshots below come from a replay on a later Capella build. Follow the links to Internet Archive for the original figures by the tutorial authors.
  

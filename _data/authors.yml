@@ -20,3 +20,10 @@ Cédric Brun:
   #twitter: rhymeswithsackit
   #google:
     #plus: CorneliusFiddlebone
+
+toycatapult:
+  name: "Uğur Arıkan and Peter Jackson"
+  credit: "Original tutorial by"
+  bio: "Engineering Systems Architecture, Singapore University of Technology and Design."
+  source_url: "https://web.archive.org/web/20250612104103/https://gettingdesignright.com/GDR-Educate/Capella_Tutorial_v6_0/index.html"
+  edition_credit: "Markdown edition maintained by Cédric Brun."

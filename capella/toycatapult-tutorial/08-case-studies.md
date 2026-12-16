@@ -1,27 +1,38 @@
 ---
-permalink: /capella/toycatapult-tutorial/08-case-studies.html
-layout: page
-lang: en
-title: "08. Case studies: exploring other models"
+layout: "page"
+lang: "en"
+title: "Case Study: The PuckWave Project"
+permalink: "/capella/toycatapult-tutorial/08-case-studies.html"
+author: "toycatapult"
 share: false
 ---
 
-Original tutorial by **Uğur Arıkan and Peter Jackson**, Singapore University of Technology and Design (Capella 6.0). Adaptation by Cédric Brun.
+[Original archived page](https://web.archive.org/web/20250826113648/https://gettingdesignright.com/GDR-Educate/Capella_Tutorial_v6_0/CaseStudies.html) · [Tutorial contents](/capella/toycatapult-tutorial/)
 
-[Tutorial contents](./)
+Original tutorial by **Uğur Arıkan and Peter Jackson**, Singapore University of Technology and Design (Capella 6.0). Reproduced from the Internet Archive with permission from Peter Jackson.
 
-[Archived original chapter](https://web.archive.org/web/20250826113648/https://gettingdesignright.com/GDR-Educate/Capella_Tutorial_v6_0/CaseStudies.html)
+Last updated on 9 Feb. 2020.
 
-These three models are examples to explore. The links go to the authors’ HTML publications; their dependent pages and assets are not bundled in this companion. You do not need them to finish the ToyCatapult walkthrough.
+In this section we link to a worked example of modeling a system to create a game controlling robot pucks using a brain activity headset. The idea is to enable a quadriplegic to play a robot control game with a friend. We carry the modeling down to a Logical Architecture level of detail. We chose not to use scenarios but instead concentrate on describing the use cases using only activity diagrams with swimlanes.
 
-| Study | Purpose | Where to start |
-|---|---|---|
-| [PuckWave](https://web.archive.org/web/20250826113648/https://gettingdesignright.com/GDR-Educate/Capella_Tutorial_v6_0/CaseStudy%20-%20PuckWave/output/index.html) | Enable a person with quadriplegia to play a robot-puck game with someone else by using a headset that measures brain activity. | Begin with `OEBD 01 Operational Context` and follow the numbering through OA, SA and LA. Look at how the model uses activity swimlanes in place of scenario diagrams. The authors report spending about twelve hours creating the diagrams. |
-| [ATM Workload Calculator](https://web.archive.org/web/20250826113648/https://gettingdesignright.com/GDR-Educate/Capella_Tutorial_v6_0/ASICapellaWebsite/ATCWorkloadCalculator/output/index.html) | Estimate demand by sector and controller workload for a chosen airspace configuration and flight schedules. | Trace how flight phase, configurable aircraft proximity and sector crossings affect the estimates. Look for pivot tables, charts and a time-based geographic animation. |
-| [TMA Design Tool](https://web.archive.org/web/20250826113648/https://gettingdesignright.com/GDR-Educate/Capella_Tutorial_v6_0/ASICapellaWebsite/TMADesignTool/output/index.html) | Design a terminal manoeuvring area and compare designs against expected traffic. | Identify waypoints, SIDs, STARs, runway orientation, holding areas, and arrival and departure routes. Separate safety, capacity, delay and fuel-use criteria. |
+You can trace the development of the model by visiting the diagrams created in sequence. Within each section (Operational Analysis, System Analysis, and Logical Architecture) we numbered the diagrams in the order they were created. The first diagram created was "OEBD 01 Operational Context".
 
-The two aviation studies are part of the Aviation Studies Institute program “Rapid Evaluation Tools for an Intelligent Optimization Platform” (RS-NRASI-00002). They show how Arcadia levels can structure the use cases, responsibilities, processes, functions and data of software tools.
+[Capella Model of PuckWave Project](https://web.archive.org/web/20250826113648/https://gettingdesignright.com/GDR-Educate/Capella_Tutorial_v6_0/CaseStudy%20-%20PuckWave/output/index.html)
 
-[Back to tutorial contents](./)
+It took approximately 12 hours to create all of these diagrams.
 
-[Original figures for this chapter](historical-figures.html#archive-casestudies)
+# Aviation Studies Institute System Architecture Documents
+
+Within the [Aviation Studies Institute](https://web.archive.org/web/20250826113648/https://asi.sutd.edu.sg/), we use Capella to document the use cases, functions, processes, responsibilities, and database design for tools developed under the research contract “Rapid Evaluation Tools for an Intelligent Optimization Platform” (Grant Number RS-NRASI-00002). We follow the Arcadia process of Operational Analysis, System Analysis, and Logical Architecture in defining the requirements for these tools. You can explore the resulting documents by following the hyperlinks below.
+
+## Case Study: ATM Workload Calculator
+
+The purpose of this document is to capture functional requirements for a software tool to assist air traffic flow managers in analyzing sector demand within a user-defined airspace configuration. Using flight schedules, the tool approximates the location of each aircraft by time by sector. The tool then estimates controller workload considering aircrafts at different phases of flight, and whether aircrafts are in close proximity or crossing between sectors. These phases include ascending, descending, cruising, and crossing between sectors. "Close proximity" between two aircrafts is defined by the user. Finally, the tool presents pivot tables, charts and a geospatial animation of sector demand by time for analysis.
+
+[ATM Workload Calculator](https://web.archive.org/web/20250826113648/https://gettingdesignright.com/GDR-Educate/Capella_Tutorial_v6_0/ASICapellaWebsite/ATCWorkloadCalculator/output/index.html)
+
+## TMA Design Tool
+
+The purpose of this document is to capture functional requirements, organized into a logical architecture, for a software tool to assist air traffic planners in rapidly configuring a Terminal Manoeuvring Area (TMA) design and evaluating the design across multiple concerns. The design elements shall include waypoints, SIDS, STARS, runway orientation, holding areas, as well as approach and departure routes. The tool shall evaluate concerns of safety, capacity, delay performance, and fuel efficiency under different flight schedule loading patterns.
+
+[TMA Design Tool](https://web.archive.org/web/20250826113648/https://gettingdesignright.com/GDR-Educate/Capella_Tutorial_v6_0/ASICapellaWebsite/TMADesignTool/output/index.html)

@@ -1,6 +1,7 @@
 ---
 permalink: /capella/toycatapult-tutorial/historical-figures.html
 layout: page
+author: toycatapult
 lang: en
 title: "ToyCatapult: archived figures by chapter"
 share: false

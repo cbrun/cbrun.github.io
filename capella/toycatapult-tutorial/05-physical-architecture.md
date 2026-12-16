@@ -1,29 +1,38 @@
 ---
-permalink: /capella/toycatapult-tutorial/05-physical-architecture.html
-layout: page
-lang: en
-title: "05. Physical architecture: reading a complete example"
+layout: "page"
+lang: "en"
+title: "Physical Architecture"
+permalink: "/capella/toycatapult-tutorial/05-physical-architecture.html"
+author: "toycatapult"
 share: false
 ---
 
-Original tutorial by **Uğur Arıkan and Peter Jackson**, Singapore University of Technology and Design (Capella 6.0). Adaptation by Cédric Brun.
+[Original archived page](https://web.archive.org/web/20250826113657/https://gettingdesignright.com/GDR-Educate/Capella_Tutorial_v6_0/PhysicalArchitecture.html) · [Tutorial contents](/capella/toycatapult-tutorial/)
 
-[Tutorial contents](./)
+Original tutorial by **Uğur Arıkan and Peter Jackson**, Singapore University of Technology and Design (Capella 6.0). Reproduced from the Internet Archive with permission from Peter Jackson.
 
-[See the authors’ Capella 6.0 screenshot](https://web.archive.org/web/20250826113658im_/https://gettingdesignright.com/GDR-Educate/Capella_Tutorial_v6_0/ImgPhysicalArchitecture/1.PNG)
+Last updated on 15 Jan. 2019.
 
-[Archived original chapter](https://web.archive.org/web/20250826113657/https://gettingdesignright.com/GDR-Educate/Capella_Tutorial_v6_0/PhysicalArchitecture.html) · [Illustrations](illustrations.html)
+The logical architecture is an idealized view of the system. Logical components may not align perfectly with physical components needed to actually build the system. In the **Physical Architecture** stage, we develop the system physical architecture. The explanation of this stage in the **Workflow** window is as follows:
 
-The ToyCatapult walkthrough ends at **Logical Architecture**. This chapter uses an example to show what comes next; it does not add a physical architecture to the catapult project. Open the **In-Flight Entertainment System** sample in the `samples` folder of the Capella distribution used by the authors. If your distribution does not include it, use the two figures linked from the gallery.
+- How the system will be developed and built
+- Software vs. hardware allocation
+- Specification of interfaces, deployment configurations, trade-off analysis
 
-## Compare the two views
+We will not implement this stage in this tutorial. However, you might have realized that the main difference between the different design phases is not the types of diagrams or how we develop them; it is our approach to the design problem. For example, notice the resemblance between the **Operational Architecture**, **System Architecture** and **Logical Architecture** diagrams. Recall that these diagrams are the final products of the previous design phases, and despite their structural similarity, each has a different purpose and level of detail. You will use similar tools to create similar diagrams in the **Physical Architecture** stage.
 
-1. Open the full IFE physical architecture diagram. Identify the system boundary, actors, physical components, their allocated functions and exchanges. Compare it with the Catapult LAB: the notation can look similar, but the physical view records implementation and deployment choices.
-2. Find the `Start Playing VOD Movie` functional chain and open its focused view. Follow the actors, components and functions involved in this behavior. Compare that view with the full diagram to see what has been hidden without being deleted from the model.
-3. For a project of your own, use a **Physical Component Breakdown** to decompose the system. Use a **Physical Data Flow** view to work through interfaces and exchanges, and a **Physical Function Breakdown** if implementation choices call for finer functions. Consider separate diagrams for exchanges inside a component and for those between components.
+In this phase, we usually create a **Physical Component Breakdown** diagram, to further break down our system into subcomponents. Then, we need to define the interfaces of these subcomponents and exchanges using the **Physical Data Flow** diagram. Since our model will now be quite detailed, it might be a good practice to define the exchanges among the subcomponents of each component separately, and define the exchanges among the components with a higher level diagram. Considering the physical components, we might further break down the functions, if required, using a **Physical Function Breakdown** diagram.
 
-**Checkpoint:** Distinguish a logical responsibility from its implementation (hardware, software, deployment or interface), and choose a view sized for the question you need to answer.
+The following image is the final product, the **Physical Architecture** diagram, of this stage for the **In-Flight Entertainment System** project which is provided with the Capella installation. You may find the details of this project in the **samples** folder of your **Capella** folder.
 
-[Generating and sharing project outputs](06-document-generation.html)
+<a href="https://web.archive.org/web/20250826113657im_/https://gettingdesignright.com/GDR-Educate/Capella_Tutorial_v6_0/ImgPhysicalArchitecture/1.PNG" class="tutorial-figure"><img src="/capella/toycatapult-tutorial/archive-assets/ImgPhysicalArchitecture/1.webp" alt="Physical Architecture — figure 1" loading="lazy" decoding="async" /></a>
 
-[Original figures for this chapter](historical-figures.html#archive-physicalarchitecture)
+Although this is the simplified version of the project, the diagram still is too large. This is expected considering the information the diagram presents: all actors, physical components, allocated functions and their interactions. You might expect such large diagrams even with much simpler systems.
+
+On the other hand, you may always create smaller diagrams to work on (or assign a team to work on) or present some system behavior. For instance, the following diagram focuses on the functional chain **Start Playing VOD Movie** by hiding details which are irrelevant to this behavior.
+
+<a href="https://web.archive.org/web/20250826113657im_/https://gettingdesignright.com/GDR-Educate/Capella_Tutorial_v6_0/ImgPhysicalArchitecture/2.PNG" class="tutorial-figure"><img src="/capella/toycatapult-tutorial/archive-assets/ImgPhysicalArchitecture/2.webp" alt="Physical Architecture — figure 2" loading="lazy" decoding="async" /></a>
+
+*Source cited in the original tutorial:*
+
+Checkland, P., & Scholes, J. (1999). Soft systems methodology: a 30-year retrospective (pp. 330-pages). Chichester: John Wiley.
