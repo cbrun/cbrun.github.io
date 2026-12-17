@@ -26,7 +26,7 @@ Original tutorial by **Uğur Arıkan and Peter Jackson**, Singapore University o
 
 Last updated on 15 Apr. 2023.
 
-[Download the authors’ original Capella 6.0 project](/capella/toycatapult-tutorial/archive-assets/Downloads/ToyCatapultExport.zip) · [Install Capella 6.0 from the Eclipse archive](https://archive.eclipse.org/capella/core/products/releases/6.0.0/)
+[Download the authors’ original Capella 6.0 project](/capella/toycatapult-tutorial/archive-assets/Downloads/ToyCatapultExport.zip) · [Install Capella 6.0 from the Eclipse archive](https://archive.eclipse.org/justj/?file=capella%2Fcore%2Fproducts%2Freleases%2F6.0.0)
 
 **Reading this edition.** The original site distinguishes numbered project tasks from optional bulleted exercises with colored rules. The list structure is retained here; the site styling is different.
 

@@ -27,7 +27,7 @@ Capella requires a 64-bit operating system. Beginning with Capella 6.0, the Java
 
 ### Installation Procedure
 
-*Archive note: the [Capella 6.0 distribution is available from the Eclipse Foundation archive](https://archive.eclipse.org/capella/core/products/releases/6.0.0/).*
+*Archive note: the [Capella 6.0 distribution is available from the Eclipse Foundation archive](https://archive.eclipse.org/justj/?file=capella%2Fcore%2Fproducts%2Freleases%2F6.0.0).*
 
 1.  Visit the Download page of Capella at [Capella Download Page](https://web.archive.org/web/20251114213308/http://www.polarsys.org/capella/download.html) and click the **Get Capella** button to download the latest version. This tutorial is based on version 6.0.
 2.  You will download a zipped folder (eg: capella-6.0.0.202209090800-win32-win32-x86_64.zip). Unzip the folder and move the contents to a desired location (eg: "Documents/Capella_6_0". You may delete the zipped folder after this step.
